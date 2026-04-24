@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--theme-primary);
+  --color-primary-dark: var(--theme-primary-dark);
+  --color-secondary: var(--theme-secondary);
+  --color-success: var(--theme-success);
+  --color-app-bg: var(--theme-app-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-dark: var(--theme-surface-dark);
+  --color-text-main: var(--theme-text-main);
+  --color-text-muted: var(--theme-text-muted);
+
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+}
+
+@layer base {
+  :root {
+    /* NEW THEME: Vibrant Rose & Violet (Premium Modern SaaS) */
+    --theme-primary: #E11D48; /* Vibrant Rose */
+    --theme-primary-dark: #BE123C; /* Deep Rose */
+    --theme-secondary: #8B5CF6; /* Violet */
+    --theme-success: #10B981; /* Emerald */
+    --theme-app-bg: #FFF1F2; /* Ultra-soft Rose tinted background */
+    --theme-surface: #FFFFFF; /* Pure White Cards */
+    --theme-surface-dark: #FFE4E6; /* Subtle Rose borders */
+    --theme-text-main: #4C0519; /* Very dark rose/black for text */
+    --theme-text-muted: #881337; /* Medium rose for muted text */
+  }
+
+  body {
+    background-color: var(--theme-app-bg);
+    color: var(--theme-text-main);
+  }
+}
+
+/* Force hardcoded bg-white elements to follow the surface theme! */
+.bg-white {
+  background-color: var(--theme-surface) !important;
+}
+
+/* Base custom scrollbar for sleek dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-app-bg); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-surface-dark); 
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-text-muted); 
+}
